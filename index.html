@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beywiki</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    /* Importação de fontes */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Bangers&display=swap');
+
+    :root {
+      --azul-bey: #004aad;
+      --vermelho-bey: #d62828;
+      --cinza-metal: #2b2b2b;
+      --claro: #f4f4f9;
+      --contraste-fundo: #000000;
+      --contraste-texto: #ffffff;
+      --contraste-link: #00aaff;
+    }
+
+    body {
+      font-size: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--claro);
+      color: var(--cinza-metal);
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--azul-bey), var(--vermelho-bey));
+      color: white;
+      padding: 1rem 0;
+    }
+
+    .nav-link {
+      color: white !important;
+      font-weight: 600;
+    }
+
+    .nav-link:hover {
+      color: var(--claro) !important;
+      text-decoration: underline;
+    }
+
+    /* Início */
+    .inicio-fundo {
+      background: url('img/stadium.jpg') center/cover no-repeat;
+      border-radius: 20px;
+      width: 100%;
+      height: 500px;
+      padding: 40px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .img-inicio {
+      position: absolute;
+      right: 20px;
+      bottom: 0;
+      width: 420px;
+      max-height: 400px;
+    }
+
+    .esquerda-conteudo h1 {
+      text-shadow: -4px 4px var(--vermelho-bey);
+      font-family: 'Bangers', cursive;
+      font-size: 3rem;
+    }
+
+    .botao-inicio {
+      background-color: var(--vermelho-bey);
+      border-radius: 30px;
+      border: none;
+      width: 14em;
+      height: 3em;
+      color: white;
+      font-weight: bold;
+    }
+
+    .botao-inicio:hover {
+      background-color: #a41c1c;
+    }
+
+    /* Seção Beyblades */
+    #beyblades h2 {
+      font-family: 'Bangers', cursive;
+      color: var(--azul-bey);
+      font-size: 3rem;
+    }
+
+    .card {
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card-title {
+      font-weight: bold;
+      color: var(--vermelho-bey);
+    }
+
+    /* Galeria */
+    #galeria {
+      background-color: #eef2f7;
+      padding: 3rem 0;
+    }
+
+    #galeria h2 {
+      font-family: 'Bangers', cursive;
+      font-size: 2.5rem;
+      color: var(--azul-bey);
+    }
+
+    /* Contato */
+    #contato {
+      background: linear-gradient(90deg, var(--azul-bey), var(--vermelho-bey));
+      color: white;
+      padding: 4rem 0;
+    }
+
+    .formulario {
+      background-color: white;
+      color: var(--cinza-metal);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .formulario button {
+      background-color: var(--azul-bey);
+      border: none;
+    }
+
+    .formulario button:hover {
+      background-color: #002e6f;
+    }
+
+    /* Acessibilidade */
+    .menu-acessibilidade {
+      position: fixed;
+      top: 2rem;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .rotacao-botao {
+      transform: rotate(-90deg);
+      transform-origin: right center;
+    }
+
+    .opcoes-acessibilidade {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .opcoes-acessibilidade button {
+      margin-bottom: 5px;
+    }
+
+    .apresenta-lista {
+      display: none;
+    }
+
+    /* Contraste */
+    .alto-contraste {
+      background-color: var(--contraste-fundo);
+      color: var(--contraste-texto);
+    }
+
+    .alto-contraste header,
+    .alto-contraste footer,
+    .alto-contraste .formulario {
+      background-color: var(--contraste-fundo);
+      color: var(--contraste-texto);
+    }
+
+    .alto-contraste .nav-link {
+      color: var(--contraste-link) !important;
+    }
+
+    .alto-contraste .botao-inicio,
+    .alto-contraste .formulario button,
+    .alto-contraste .btn-primary {
+      background-color: var(--contraste-link) !important;
+      color: var(--contraste-fundo) !important;
+    }
+
+    footer {
+      background-color: var(--cinza-metal);
+      color: white;
+    }
+
+    footer i {
+      font-size: 1.5rem;
+      margin: 0 10px;
+      cursor: pointer;
+    }
+
+    footer i:hover {
+      color: var(--vermelho-bey);
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header class="p-3">
+    <nav class="container d-flex justify-content-between align-items-center">
+      <img src="img/logo.png" class="nav-img" alt="Logo Beywiki" loading="lazy" width="120">
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="#beyblades">Beyblades</a></li>
+        <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+      </ul>
+
+      <!-- Menu de acessibilidade -->
+      <div id="acessibilidade" class="menu-acessibilidade">
+        <button id="botao-acessibilidade" class="btn btn-light fw-bold rotacao-botao" aria-expanded="false">acessibilidade</button>
+        <div id="opcoes-acessibilidade" class="opcoes-acessibilidade apresenta-lista">
+          <button id="aumentar-fonte" class="btn btn-primary fw-bold">A+</button>
+          <button id="diminuir-fonte" class="btn btn-primary fw-bold">A-</button>
+          <button id="alterna-contraste" class="btn btn-primary fw-bold"><i class="bi bi-shadows"></i></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main class="container my-5">
+    <!-- Início -->
+    <section id="inicio" class="my-5">
+      <div class="inicio-fundo d-flex justify-content-between align-items-center">
+        <div class="esquerda-conteudo">
+          <h1 class="text-white fw-bold">Bem-vindo ao</h1>
+          <img src="img/logo-2.png" class="mb-3" width="320" height="160" alt="Beywiki">
+          <a href="#beyblades" class="btn btn-primary btn-lg botao-inicio fw-semibold">Explorar Beyblades!</a>
+        </div>
+        <img src="img/beyblade-banner.png" alt="Batalha de Beyblades" class="img-fluid img-inicio">
+      </div>
+    </section>
+
+    <!-- Seção Beyblades -->
+    <section id="beyblades" class="my-5 pt-6">
+      <div class="container">
+        <h2 class="text-center mb-5">Principais Beyblades</h2>
+        <div class="row g-4">
+          <!-- Dragoon -->
+          <div class="col-md-4">
+            <div class="card h-100 shadow-lg border-0">
+              <img src="img/dragoon.png" class="card-img-top" alt="Dragoon">
+              <div class="card-body">
+                <h3 class="card-title">Dragoon</h3>
+                <p><strong>Usuário:</strong> Tyson Granger</p>
+                <p><strong>Peças:</strong> Attack Ring Dragoon, Weight Disk 8 Balance, Blade Base Storm</p>
+                <p><strong>Desempenho:</strong> Focado em ataque, famoso pela velocidade.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Pegasus -->
+          <div class="col-md-4">
+            <div class="card h-100 shadow-lg border-0">
+              <img src="img/pegasus.png" class="card-img-top" alt="Pegasus">
+              <div class="card-body">
+                <h3 class="card-title">Pegasus</h3>
+                <p><strong>Usuário:</strong> Gingka Hagane</p>
+                <p><strong>Peças:</strong> Face Bolt Pegasus, Wheel Storm, Track 105, Bottom RF</p>
+                <p><strong>Desempenho:</strong> Um dos mais icônicos, com poderosas rajadas de ataque.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Valtryek -->
+          <div class="col-md-4">
+            <div class="card h-100 shadow-lg border-0">
+              <img src="img/valtryek.png" class="card-img-top" alt="Valtryek">
+              <div class="card-body">
+                <h3 class="card-title">Valtryek</h3>
+                <p><strong>Usuário:</strong> Valt Aoi</p>
+                <p><strong>Peças:</strong> Layer Victory Valtryek, Disk Boost, Driver Variable</p>
+                <p><strong>Desempenho:</strong> Excelente em ataques explosivos e alta velocidade.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria -->
+    <section id="galeria">
+      <h2 class="text-center pt-5">Galeria</h2>
+      <div class="container p-3 mt-3 fundo-galeria">
+        <div class="row justify-content-md-center">
+          <div class="col-md-4">
+            <img src="img/battle1.jpg" class="img-fluid rounded-5" alt="Batalha de Beyblades">
+          </div>
+          <div class="col-md-4">
+            <img src="img/battle2.jpg" class="img-fluid rounded-5" alt="Arena de Beyblades">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+      <div class="container p-5 d-flex justify-content-center">
+        <div class="col-md-8 col-lg-10 rounded-5 formulario">
+          <h2 class="mb-3">Entre em contato</h2>
+          <form>
+            <div class="form-group mb-3">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" class="form-control rounded-3 mt-1" placeholder="Digite seu nome completo">
+            </div>
+            <div class="form-group mb-3">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" class="form-control rounded-3 mt-1" placeholder="Digite seu email">
+            </div>
+            <div class="form-group mb-3">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" class="form-control rounded-4 mt-2" rows="4" placeholder="Escreva sua mensagem"></textarea>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg rounded-pill">Enviar mensagem</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="text-center p-3 fst-italic">
+    <p>Acesse nossas redes:</p>
+    <i class="bi bi-whatsapp"></i>
+    <i class="bi bi-instagram"></i>
+    <i class="bi bi-tiktok"></i>
+    <p class="mt-3">Desenvolvido por Jonathan Gabriel - Projeto Beywiki.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const botaoDeAcessibilidade = document.getElementById('botao-acessibilidade');
+      const opcoesDeAcessibilidade = document.getElementById('opcoes-acessibilidade');
+
+      botaoDeAcessibilidade.addEventListener('click', function() {
+        botaoDeAcessibilidade.classList.toggle('rotacao-botao');
+        opcoesDeAcessibilidade.classList.toggle('apresenta-lista');
+        const botaoSelecionado = botaoDeAcessibilidade.getAttribute('aria-expanded') === 'true';
+        botaoDeAcessibilidade.setAttribute('aria-expanded', !botaoSelecionado);
+      });
+
+      const aumentaFonteBotao = document.getElementById('aumentar-fonte');
+      const diminuiFonteBotao = document.getElementById('diminuir-fonte');
+      const alternaContraste = document.getElementById('alterna-contraste');
+
+      let tamanhoAtualFonte = 1;
+
+      aumentaFonteBotao.addEventListener('click', function() {
+        tamanhoAtualFonte += 0.1;
+        document.body.style.fontSize = ${tamanhoAtualFonte}rem;
+      });
+
+      diminuiFonteBotao.addEventListener('click', function() {
+        tamanhoAtualFonte -= 0.1;
+        document.body.style.fontSize = ${tamanhoAtualFonte}rem;
+      });
+
+      alternaContraste.addEventListener('click', function() {
+        document.body.classList.toggle('alto-contraste');
+      });
+    });
+  </script>
+</body>
+</html<!-- Seção Beyblades -->
+<section id="beyblades" class="my-5 pt-6">
+  <div class="container">
+    <h2 class="text-center mb-5">Principais Beyblades</h2>
+
+    <!-- Geração Original -->
+    <h3 class="text-center mb-4">Geração Original (Bakuten Shoot)</h3>
+    <div class="row g-4">
+      <!-- Dragoon -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-lg border-0">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Beyblade_Dragoon.png/300px-Beyblade_Dragoon.png" class="card-img-top" alt="Dragoon">
+          <div class="card-body">
+            <h3 class="card-title">Dragoon</h3>
+            <p><strong>Usuário:</strong> Tyson Granger</p>
+            <p><strong>Peças:</strong> Attack Ring Dragoon, Weight Disk 8 Balance, Blade Base Storm</p>
+            <p><strong>Desempenho:</strong> Focado em ataque, famoso pela velocidade.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Dranzer -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-lg border-0">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Beyblade_Dranzer.png/300px-Beyblade_Dranzer.png" class="card-img-top" alt="Dranzer">
+          <div class="card-body">
+            <h3 class="card-title">Dranzer</h3>
+            <p><strong>Usuário:</strong> Kai Hiwatari</p>
+            <p><strong>Peças:</strong> Flame Wheel, Weight Disk 10 Heavy, Blade Base Spin</p>
+            <p><strong>Desempenho:</strong> Equilibrado, ótimo em resistência e defesa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metal Fight Beyblade -->
+    <h3 class="text-center my-5">Metal Fight Beyblade</h3>
+    <div class="row g-4">
+      <!-- Pegasus -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-lg border-0">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Beyblade_Pegasus.png/300px-Beyblade_Pegasus.png" class="card-img-top" alt="Pegasus">
+          <div class="card-body">
+            <h3 class="card-title">Pegasus</h3>
+            <p><strong>Usuário:</strong> Gingka Hagane</p>
+            <p><strong>Peças:</strong> Face Bolt Pegasus, Wheel Storm, Track 105, Bottom RF</p>
+            <p><strong>Desempenho:</strong> Forte em ataques rápidos e explosivos.</p>
+          </div>
+        </div>
+      </div>
+      <!-- L-Drago -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-lg border-0">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Beyblade_L-Drago.png/300px-Beyblade_L-Drago.png" class="card-img-top" alt="L-Drago">
+          <div class="card-body">
+            <h3 class="card-title">L-Drago</h3>
+            <p><strong>Usuário:</strong> Ryuga</p>
+            <p><strong>Peças:</strong> Face Bolt L-Drago, Wheel Destructor, Track DF145, Bottom LF</p>
+            <p><strong>Desempenho:</strong> Gira para a esquerda, ótimo contra ataques frontais.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beyblade Burst -->
+    <h3 class="text-center my-5">Beyblade Burst</h3>
+    <div class="row g-4">
+      <!-- Valtryek -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-lg border-0">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Beyblade_Valtryek.png/300px-Beyblade_Valtryek.png" class="card-img-top" alt="Valtryek">
+          <div class="card-body">
+            <h3 class="card-title">Valtryek</h3>
+            <p><strong>Usuário:</strong> Valt Aoi</p>
+            <p><strong>Peças:</strong> Layer Victory Valtryek, Disk Boost, Driver Variable</p>
+            <p><strong>Desempenho:</strong> Excelente em ataques explosivos e alta velocidade.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Spriggan -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-lg border-0">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Beyblade_Spriggan.png/300px-Beyblade_Spriggan.png" class="card-img-top" alt="Spriggan">
+          <div class="card-body">
+            <h3 class="card-title">Spriggan</h3>
+            <p><strong>Usuário:</strong> Shu Kurenai</p>
+            <p><strong>Peças:</strong> Layer Storm Spriggan, Disk Knuckle, Driver Unite</p>
+            <p><strong>Desempenho:</strong> Beyblade balanceado, versátil em todas as áreas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
